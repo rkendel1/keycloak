@@ -242,9 +242,11 @@ public class InfinispanClusterProvider implements ClusterProvider {
 
         List<ClusterListener> myListeners = listeners.get(eventKey);
         if (myListeners != null) {
-            for (var e : event.getDelegateEvents()) {
-                myListeners.forEach(e);
-            }
+            localExecutor.execute(() -> {
+                for (var e : event.getDelegateEvents()) {
+                    myListeners.forEach(e);
+                }
+            });
         }
     }
 
