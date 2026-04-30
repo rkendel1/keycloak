@@ -87,7 +87,7 @@ public abstract class AbstractBaseSSSDTest extends AbstractTestRealmKeycloakTest
                 .detail(Details.USERNAME, username).assertEvent();
         AccessTokenResponse tokenResponse = sendTokenRequestAndGetResponse(loginEvent);
         appPage.logout(tokenResponse.getIdToken());
-        events.expectLogout(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
+        EventAssertion.expectLogoutSuccess(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
     }
 
     protected String getUsername() {

@@ -263,11 +263,10 @@ public class WebAuthnIdlessTest extends AbstractWebAuthnVirtualTest {
 
         events.clear();
         logout();
-        events.expectLogout(sessionId)
-                .removeDetail(Details.REDIRECT_URI)
-                .user(userId)
-                .client("account")
-                .assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(sessionId)
+                .userId(userId)
+                .clientId("account");
         return credentialId2;
     }
 
@@ -321,11 +320,10 @@ public class WebAuthnIdlessTest extends AbstractWebAuthnVirtualTest {
 
         events.clear();
         logout();
-        events.expectLogout(sessionId)
-                .removeDetail(Details.REDIRECT_URI)
-                .user(userId)
-                .client("account")
-                .assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(sessionId)
+                .userId(userId)
+                .clientId("account");
     }
 
     protected void usernameAndWebAuthnPasswordlessAuthentication(String username, String credentialId) {
@@ -353,11 +351,10 @@ public class WebAuthnIdlessTest extends AbstractWebAuthnVirtualTest {
 
         events.clear();
         logout();
-        events.expectLogout(sessionId)
-                .removeDetail(Details.REDIRECT_URI)
-                .user(userId)
-                .client("account")
-                .assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(sessionId)
+                .userId(userId)
+                .clientId("account");
     }
 
     protected void idlessAuthentication(String username, String credentialId, boolean tryAnotherMethod, boolean shouldSuccess) {
@@ -388,11 +385,10 @@ public class WebAuthnIdlessTest extends AbstractWebAuthnVirtualTest {
 
             events.clear();
             logout();
-            events.expectLogout(sessionId)
-                    .removeDetail(Details.REDIRECT_URI)
-                    .user(userId)
-                    .client("account")
-                    .assertEvent();
+            EventAssertion.expectLogoutSuccess(events.poll())
+                    .sessionId(sessionId)
+                    .userId(userId)
+                    .clientId("account");
         }
         else {
             loginPage.assertCurrent();

@@ -199,10 +199,11 @@ public class OIDCScopeTest extends AbstractOIDCScopeTest {
 
         // Logout
         oauth.doLogout(tokens.refreshToken);
-        events.expectLogout(idToken.getSessionState())
-                .client("test-app")
-                .user(userId)
-                .removeDetail(Details.REDIRECT_URI).assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(idToken.getSessionState())
+                .clientId(oauth.getClientId())
+                .userId(userId)
+                .withoutDetails(Details.REDIRECT_URI);
 
         // Login with optional scopes. Assert that everything is there
         oauth.scope("openid address phone microprofile-jwt");
@@ -311,10 +312,11 @@ public class OIDCScopeTest extends AbstractOIDCScopeTest {
 
         // Logout
         oauth.doLogout(tokens.refreshToken);
-        events.expectLogout(idToken.getSessionState())
-                .client("test-app")
-                .user(userId)
-                .removeDetail(Details.REDIRECT_URI).assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(idToken.getSessionState())
+                .clientId(oauth.getClientId())
+                .userId(userId)
+                .withoutDetails(Details.REDIRECT_URI);
 
         // Login with scope parameter. Just 'profile' is there
         oauth.scope("openid profile");
@@ -368,10 +370,11 @@ public class OIDCScopeTest extends AbstractOIDCScopeTest {
 
         // Logout
         oauth.doLogout(tokens.refreshToken);
-        events.expectLogout(idToken.getSessionState())
-                .client("third-party")
-                .user(userId)
-                .removeDetail(Details.REDIRECT_URI).assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(idToken.getSessionState())
+                .clientId("third-party")
+                .userId(userId)
+                .withoutDetails(Details.REDIRECT_URI);
 
         // Login with optional scopes. Grant screen should have just "phone"
         oauth.scope("openid address phone");
@@ -701,10 +704,11 @@ public class OIDCScopeTest extends AbstractOIDCScopeTest {
         Assert.assertNames(tokens.accessToken.getRealmAccess().getRoles(), expectedRoles);
 
         oauth.doLogout(tokens.refreshToken);
-        events.expectLogout(tokens.idToken.getSessionState())
-                .client("test-app")
-                .user(userId)
-                .removeDetail(Details.REDIRECT_URI).assertEvent();
+        EventAssertion.expectLogoutSuccess(events.poll())
+                .sessionId(tokens.idToken.getSessionState())
+                .clientId(oauth.getClientId())
+                .userId(userId)
+                .withoutDetails(Details.REDIRECT_URI);
     }
 
 
