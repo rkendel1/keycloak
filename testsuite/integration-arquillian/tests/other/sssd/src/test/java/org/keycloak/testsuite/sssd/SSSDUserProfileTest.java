@@ -126,7 +126,7 @@ public class SSSDUserProfileTest extends AbstractBaseSSSDTest {
         // logout
         AccessTokenResponse tokenResponse = sendTokenRequestAndGetResponse(loginEvent);
         appPage.logout(tokenResponse.getIdToken());
-        events.expectLogout(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
+        EventAssertion.expectLogoutSuccess(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
     }
 
     @Test
@@ -169,7 +169,7 @@ public class SSSDUserProfileTest extends AbstractBaseSSSDTest {
         // logout
         AccessTokenResponse tokenResponse = sendTokenRequestAndGetResponse(loginEvent);
         appPage.logout(tokenResponse.getIdToken());
-        events.expectLogout(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
+        EventAssertion.expectLogoutSuccess(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
     }
 
     @Test
@@ -219,7 +219,7 @@ public class SSSDUserProfileTest extends AbstractBaseSSSDTest {
             // logout
             AccessTokenResponse tokenResponse = sendTokenRequestAndGetResponse(loginEvent);
             appPage.logout(tokenResponse.getIdToken());
-            events.expectLogout(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
+            EventAssertion.expectLogoutSuccess(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
         } finally {
             realm.users().userProfile().update(origConfig);
         }
@@ -270,7 +270,7 @@ public class SSSDUserProfileTest extends AbstractBaseSSSDTest {
             // logout
             AccessTokenResponse tokenResponse = sendTokenRequestAndGetResponse(loginEvent);
             appPage.logout(tokenResponse.getIdToken());
-            events.expectLogout(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
+            EventAssertion.expectLogoutSuccess(loginEvent.getSessionId()).user(loginEvent.getUserId()).assertEvent();
         } finally {
             realm.users().userProfile().update(origConfig);
         }
